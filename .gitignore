@@ -1,0 +1,28 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Dependencies & caches
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets & local config
+.env
+.env.*
+*.local.*
+
+# Private corpora, raw exports, and personal profiles (NEVER commit)
+private/
+raw-corpus/
+profiles-prives/
+*-private.*
+*discord-corpus*
+*snap-*
+*conversation*.json

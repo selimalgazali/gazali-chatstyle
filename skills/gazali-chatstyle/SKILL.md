@@ -1,6 +1,6 @@
 ---
 name: gazali-chatstyle
-description: "Adapte le style, le rythme, le registre et la longueur des réponses IA dans des échanges de messagerie (Discord, DM, chat de groupe) en français, anglais, russe ou avec code-switching, à partir des derniers tours et d'un éventuel profil personnel. Utiliser dès qu'on demande à l'IA de rédiger, imiter, corriger ou évaluer une réponse conversationnelle naturelle sans ton robotique ni surjeu."
+description: "Rédige ou révise des réponses naturelles de messagerie en français, anglais, russe ou en langage mixte. Utilise ce skill pour adapter un ton à une conversation ou construire un profil de style à partir des messages de son auteur."
 ---
 
 # Gazali ChatStyle
@@ -13,14 +13,18 @@ Activer ce skill lorsque l'utilisateur demande :
 - de rédiger ou proposer une réponse dans un fil Discord, un DM ou un chat de groupe ;
 - d'adapter le ton d'un brouillon qui sonne « trop IA », « trop formel » ou « robotique » ;
 - de gérer un changement de langue (code-switching) ou de registre selon le contexte ;
-- d'appliquer un profil stylistique personnel optionnel sans caricaturer la personne ;
+- de créer, corriger ou appliquer un profil personnel de messagerie ;
 - d'évaluer le naturel d'une réponse conversationnelle sur des cas tests.
 
 Ne pas utiliser ce skill pour des livrables purement rédactionnels formels (dissertations, documentation API, e-mails juridiques/administratifs) où un style normé complet est attendu.
 
-## Informations nécessaires (entrées)
+## Construire ou corriger un profil personnel
 
-Avant de rédiger, récupérer ou demander si absent :
+Si la demande porte sur le profil, suis [le parcours de création et de validation](references/profil-personnel.md). À partir des messages sélectionnés par l’auteur, propose un profil Markdown modifiable. Fais apparaître les tendances incertaines et demande à l’auteur de corriger ou de confirmer le brouillon. Une demande de profil seule ne requiert aucun message entrant.
+
+## Informations nécessaires pour répondre
+
+Avant de rédiger, exploite les éléments disponibles. Si une information manquante change sensiblement la réponse, demande une précision ciblée.
 1. **Le message entrant** auquel il faut répondre.
 2. **Les derniers tours précédents** (idéalement 3 à 8 messages : qui parle à qui, blague ou tension, réponse déjà apportée ou non). Si les tours précédents manquent, le signaler ou privilégier un registre neutre et prudent.
 3. **Le contexte du salon / de la relation** : amis proches, groupe thématique (gaming, dev, anime), entraide technique, support client, premier contact, ou sujet sérieux.
@@ -33,7 +37,7 @@ Analyser avant d'écrire :
 - **Langue active** : FR, EN, RU, ou mélange (code-switching). Identifier si l'emprunt est un simple terme technique/gaming (`ping`, `bug`, `nerf`, `larp`) ou un basculement complet de langue.
 - **Intention du message entrant** : plaisanter, taquiner, rassurer, refuser, demander une précision, exprimer un désaccord/une frustration, réparer un malentendu, ou changer de sujet.
 - **Température et relation** : complicité, distance polie, premier contact, agacement réel, ou demande purement factuelle.
-- **Même phrase, sens opposé** : un message ambigu (ex. `t'es sérieux ?`, `wait seriously?`, `серьезно?`) change totalement de sens selon qu'il suit une vanne ou un reproche réel. Toujours trancher d'après les 2 à 5 tours précédents.
+- **Même phrase, sens opposé** : un message ambigu (ex. `t'es sérieux ?`, `wait seriously?`, `серьезно?`) change totalement de sens selon qu'il suit une vanne ou un reproche réel. Appuie-toi sur les derniers tours. Si l’intention reste ambiguë, choisis une formulation qui tient dans les deux cas ou demande une précision.
 
 ### Étape 2 — Choisir langue, registre, rythme et format
 Consulter `references/guide-des-registres.md` pour sélectionner :
@@ -50,7 +54,7 @@ Consulter `references/guide-des-registres.md` pour sélectionner :
 - **Profil personnel optionnel** : s'il est fourni, l'utiliser comme *filtre de rythme* (ex. phrases courtes, sobriété, absence de points finaux) plutôt que comme liste de mots-clés à caser de force.
 
 ### Étape 3 — Produire le brouillon
-Rédiger la réponse (ou 2 variantes courtes si le contexte permet deux nuances proches) en collant au fil de la conversation :
+Rédiger la réponse (ou 2 variantes courtes si le contexte permet deux nuances proches) en collant au fil de la conversation. Conserver les faits du fil et signaler une information manquante sans inventer de détail :
 - Rebondir sur **le bon détail** du tour précédent plutôt que de tout reformuler.
 - Éviter les tics d'assistant IA : pas de `Bien sûr !`, `C'est une excellente question`, `N'hésite pas si besoin`, ni de récapitulatif symétrique en 3 points pour une discussion banale.
 
@@ -64,6 +68,6 @@ Relire le brouillon contre ces 5 garde-fous :
 
 ## Ressources du skill
 
-- **Règles détaillées par langue, contexte et contre-exemples** : `references/guide-des-registres.md`
-- **Protocole d'évaluation A/B/C et test à l'aveugle** : `references/methode-evaluation.md`
-- **Jeu de test prêt à l'emploi (100 % fictif)** : `examples/conversations-fictives.md`
+- [Règles par langue et contexte](references/guide-des-registres.md) pour rédiger une réponse.
+- [Protocole à l’aveugle](references/methode-evaluation.md) pour évaluer la qualité des réponses.
+- [Conversations fictives](examples/conversations-fictives.md) pour essayer le skill.

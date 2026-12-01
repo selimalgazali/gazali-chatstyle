@@ -1,4 +1,4 @@
-# Conversations fictives de test (V0.1)
+# Conversations fictives de test
 
 Ces conversations sont **100 % fictives** et prêtes à être copiées pour tester `gazali-chatstyle` immédiatement dans Codex, Claude Code ou GitHub Copilot.
 
@@ -36,7 +36,7 @@ Ces conversations sont **100 % fictives** et prêtes à être copiées pour test
 
 ---
 
-## Scénario 3 — Paire minimale EN (taquinerie vs vrai blocage support)
+## Scénario 3 — Deux contextes EN (taquinerie et support)
 
 ### 3A. Taquinerie entre créateurs
 - **Contexte** : salon général EN sur un serveur de projets IA.

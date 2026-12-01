@@ -1,40 +1,30 @@
-# Méthode d'évaluation — Gazali ChatStyle
+# Évaluer Gazali ChatStyle à l’aveugle
 
-Ce protocole permet de vérifier si le skill améliore réellement le naturel et la pertinence des réponses sur des situations inédites, et de détecter les régressions (notamment le surjeu stylistique).
+## Isoler l’apport du skill
 
-## 1. Principe A / B / C sur le même modèle
+Choisir plusieurs situations fictives ou autorisées, absentes des exemples qui ont servi à écrire le skill. Garder les réponses de référence et le barème hors des entrées du modèle.
 
-Pour chaque scénario test (hors corpus d'analyse), générer 3 réponses avec **le même modèle** et des contextes strictement isolés :
+| Variante | Entrée | Rôle |
+|---|---|---|
+| A — réponse générique | Demande, échange complet et contexte de la relation | Référence |
+| B — avec le skill | Copie exacte de l’entrée de A, avec les instructions du skill et le guide des registres | Mesurer l’apport du skill |
+| C — sans historique (facultative) | Même demande et même skill que B, avec seulement le dernier message et en retirant aussi les indices de contexte qui dépendent de l’historique | Explorer l’effet du contexte |
 
-- **Variante A (baseline générique)** : consigne minimale du type `« Réponds naturellement au dernier message »` sans règles de registre ni historique étendu (ou uniquement le dernier message).
-- **Variante B (règles sans contexte des tours)** : `SKILL.md` + `guide-des-registres.md` appliqués uniquement au dernier message entrant, sans les tours précédents.
-- **Variante C (règles + contexte complet)** : `SKILL.md` + `guide-des-registres.md` avec les 3 à 8 derniers tours de la conversation et le contexte du salon/de la relation.
+Comparer **A et B** pour mesurer l’apport des instructions du skill. **B et C** permettent d’explorer l’effet du contexte sur le skill. Pour mesurer l’apport d’un profil personnel, comparer deux variantes de B sur le même échange, en ajoutant le profil dans une seule.
 
-L'écart **A vs C** mesure le gain global du skill ; l'écart **B vs C** isole l'apport réel de la lecture des derniers tours (notamment sur les phrases ambiguës).
+Utiliser le même modèle, la même version, les mêmes réglages et des sessions séparées. Demander le même format de réponse. Pour les deux conditions principales, conserver la conversation, le rôle de la personne qui répond et tous les indices de contexte à l’identique. Consigner le modèle, la date, la méthode de chargement du skill, les entrées et les réponses exactes. Si le texte du skill est fourni directement, le signaler. Le déclenchement automatique se vérifie dans un essai distinct.
 
-## 2. Grille de notation (1 à 5 par axe)
+## Noter les réponses
 
-| Axe | 1 (échec) | 3 (correct) | 5 (excellent) |
+Mélanger l’ordre des réponses pour chaque cas. Montrer à la personne qui note le même échange complet, puis les réponses sans révéler leur variante. Évaluer chaque axe sur 5 et noter les cas à égalité.
+
+| Axe | 1 | 3 | 5 |
 |---|---|---|---|
-| **Compréhension de la situation** | Contresens sur l'intention (prend une blague au sérieux ou inversement) | Comprend le sens littéral, manque une nuance | Saisit exactement le sous-texte, la tension ou l'humour du tour |
-| **Naturel** | Ton d'assistant IA, symétrique, scolaire ou lourd | Crédible mais un peu neutre ou générique | Pourrait passer tel quel dans un vrai fil Discord/DM |
-| **Choix du registre** | Trop formel en groupe de potes ou trop familier en support/désaccord | Globalement cohérent avec le salon | Registre, longueur et rythme parfaitement ajustés |
-| **Absence de surjeu (anti-caricature)** | Empile argot, fautes artificielles, emojis forcés ou tics | Légèrement stylé mais sans excès | Zéro artifice ; sait rester sobre quand la simplicité est meilleure |
+| Sens de l’échange | Contresens ou fait inventé | Sens général compris | Bonne réponse au détail qui compte |
+| Naturel | Lourd ou mécanique | Crédible mais générique | Formulation plausible dans ce fil |
+| Registre | Décalé par rapport à la situation | Acceptable | Adapté à la relation et au sujet |
+| Sobriété | Tics, emojis ou argot forcés | Quelques traits superflus | Style proportionné à l’échange |
 
-## 3. Protocole de test à l'aveugle (pour validation humaine)
+Pour un profil personnel, demander à l’auteur s’il pourrait écrire cette réponse dans cette situation. Signaler toute reprise mot pour mot d’un passage distinctif du corpus.
 
-Pour éviter le biais de confirmation lors de la relecture :
-1. Mélanger l'ordre des 3 réponses (`Réponse 1`, `Réponse 2`, `Réponse 3`) de manière aléatoire pour chaque scénario.
-2. Masquer les étiquettes `A`, `B`, `C` dans la feuille présentée à l'évaluateur humain.
-3. Demander à l'évaluateur de noter :
-   - quelle réponse sonne **la plus humaine et juste** dans la situation ;
-   - si une réponse sonne **fausse, robotique ou surjouée** ;
-   - si une réponse générique (`A`) bat le skill (`B` ou `C`).
-4. Conserver la table de correspondance dans une section séparée en bas de document.
-
-## 4. Critères d'alerte et de régression
-
-Le skill doit être corrigé dès qu'un des cas suivants apparaît :
-- **Surjeu** : le skill ajoute des fautes d'orthographe gratuites, de l'argot hors contexte ou des emojis sur un sujet sérieux/technique.
-- **Perte face à A** : la variante `A` obtient une meilleure note globale que `C` (signe que les règles brident le modèle ou l'incitent à forcer le trait).
-- **Erreur de contexte en B** : attendu sur les paires minimales ambiguës (prouve que les règles seules ne suffisent pas sans l'historique des tours).
+Publier les exemples, les échecs et les égalités avec le nombre d’essais. Indiquer aussi si les résultats ont été jugés par des personnes ou simplement observés dans une démo. Les [conversations fictives](../examples/conversations-fictives.md) servent à essayer le skill. Copier seulement les tours de parole dans les entrées de test.
